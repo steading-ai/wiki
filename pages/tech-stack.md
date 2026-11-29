@@ -32,17 +32,17 @@ Each component splits its database code across three packages:
 - **`domain`** owns the core rules and use cases, held as decisions. It never writes SQL.[^postgres][^migrations]
 - **`admin`** owns migrations, bootstrap, and background jobs, and decides when and how to open the database, through the store's constructor. Its operator commands live under the CLI's `admin` subcommand.[^migrations]
 
-The boundaries are structural, not left to review. The store doesn't export its raw transaction, so SQL outside the store fails to compile.[^postgres] [depguard](#golangci-lint) enforces the rest:[^postgres][^migrations]
+The boundaries are structural, not left to review: [golangci-lint](#golangci-lint) enforces them.[^postgres][^sqlc] forbidigo keeps the store's raw transaction and pool to specs, which lay fixtures with them; in code that ships, they would be a way around the store.[^sqlc] depguard enforces the rest:[^postgres][^migrations]
 
 - `domain` and `admin` may import `store`.
-- pgx and River's PostgreSQL drivers are allowed only in `store`.
+- pgx and River's PostgreSQL drivers are allowed only in `store`, and in specs that lay fixtures.
 - River's core package, for workers and the periodic schedule, is allowed only in `store` and `admin`; its APIs carry no pgx types.
 
 An exception doesn't get through with a written rationale, since an agent can write a plausible rationale for anything.[^postgres]
 
 ### Writing SQL
 
-Agents write raw SQL, and there's no query builder.[^stack] sqlc is the default for plain queries: it generates Go from SQL the way Protocol Buffers generate Connect-RPC bindings.[^stack][^postgres] It's a tool to use where it fits, not a rule to follow everywhere. SQL that uses PostgreSQL features sqlc can't parse lives in `.sql` files inside the store, loaded with `go:embed`. SQL never goes in a Go string literal.[^postgres]
+Agents write raw SQL, and there's no query builder.[^stack] sqlc is the default for plain queries: it generates Go from SQL the way Protocol Buffers generate Connect-RPC bindings.[^stack][^postgres] It's a tool to use where it fits, not a rule to follow everywhere.[^postgres] Some statements can't be represented in sqlc, such as SQL assembled at runtime from validated filters, or a `COPY` for each table when taking a snapshot. What sqlc can't represent stays in the store, as `.sql` files loaded with `go:embed` or as Go string constants. SQL ships only from the store.[^postgres][^sqlc]
 
 A rule that several queries share is written once, in the schema, as a view or SQL function, so the database holds it. It's never a materialized view or state kept up by triggers: that's a cached derivation, and it drifts. Changing such a rule takes a migration, and a committed schema dump keeps its current definition readable.[^postgres]
 
@@ -98,4 +98,5 @@ Markdown is linted too: one paragraph per line, never hard-wrapped.[^postgres]
 [^migrations]: [Releases, migrations, and background work](../sources/202611251316-releases-and-migrations.md)
 [^parallel]: [Tests that run in parallel](../sources/202611251958-parallel-test-runs.md)
 [^packages]: [Packages, channels, and unattended upgrades](../sources/202611260229-packages-and-unattended-upgrades.md)
+[^sqlc]: [SQL that sqlc can't represent](../sources/202611290805-sql-sqlc-cant-represent.md)
 [^thicket]: [Projects interview: thicket](../sources/202611150814-projects-in-ivys-words.md#steading-aithicket)
