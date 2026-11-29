@@ -17,7 +17,7 @@ This kind of automation should be a commodity anyone can get, without a sales ca
 - [almanac](almanac.md) watches the world and gets eventful things into skift.
 - [croft](croft.md) runs work in sandboxes and enforces their boundaries.
 - [The gateway](gateway.md) brokers inference and limits what agents can do.
-- [thicket](thicket.md) is an assistant to talk to, plugged into the rest of the stack.
+- [thicket](thicket.md) lets agents communicate and delegate to one another.
 - [kb](kb.md) is a knowledge base that agents query and that corrects itself.
 - [The web UI](web-ui.md) shows the system to people.
 
@@ -49,6 +49,8 @@ croft and the gateway are dashed because they don't exist yet; mill does their w
 
 Steading's architecture is one you can diagram and point to when discussing software factories, but Steading doesn't have to be a software factory the way most people think of one.[^almanac][^thicket] The stack is meant to be malleable. For algorithmic trading, an almanac workflow could watch Alpaca's websocket and webhooks, EDGAR filings, and the news. Trading hypotheses go to an assistant, which files skift nodes to investigate, run backtests, and kick off research, then reports back with findings. The whole system works autonomously and you steer it whenever you choose, which leaves you free for the unique pieces: integrations, data sourcing, and the trading system itself.[^thicket]
 
+The same loop can maintain your own systems. Crashes, failed upgrades, regressions, and failed health checks become evidence; almanac evaluates it, skift tracks the work, mill investigates and fixes, and the validated fix is deployed and produces new evidence. The outcome is a feedback loop that autonomously maintains and improves reliability.[^systemd] Routine remediation needn't pass through every component or become engineering work.[^systemd]
+
 ## Names
 
 The components follow a cottagecore naming convention.[^thicket]
@@ -66,6 +68,7 @@ Steading is built in the open, in the [steading-ai](https://github.com/steading-
 [^steading]: [Projects interview: steading](../sources/202611150814-projects-in-ivys-words.md#steading-aisteading)
 [^thicket]: [Projects interview: thicket](../sources/202611150814-projects-in-ivys-words.md#steading-aithicket)
 [^almanac]: [Projects interview: almanac](../sources/202611150814-projects-in-ivys-words.md#steading-aialmanac)
+[^systemd]: [Systemd-native agentic infrastructure](../sources/202611290609-systemd-native-agentic-infrastructure.md)
 [^governance]: [Projects interview: governance](../sources/202611150814-projects-in-ivys-words.md#governance)
 [^mill]: [Projects interview: mill](../sources/202611150814-projects-in-ivys-words.md#steading-aimill)
 [^croft]: [Projects interview: croft](../sources/202611150814-projects-in-ivys-words.md#steading-aicroft)

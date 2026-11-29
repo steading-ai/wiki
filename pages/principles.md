@@ -13,8 +13,8 @@ These hold across every Steading component.[^principles]
 - **Useful alone.** Any single component can be deployed on its own and give immediate value. Users can't do this yet, and it is a major problem for adoption and onboarding.[^steading][^principles]
 - **A single static binary.** A binary with everything it needs runs on a scratch base image, is fingerprinted with a checksum, and is replaced easily.[^steading][^principles]
 - **Every client uses the same APIs.** The [web UI](web-ui.md), the CLI, and the MCP server use exactly the same APIs. Every service offers its own CLI, which is both client and server. Services listen on Unix sockets locally or on the network, and the CLI and MCP support either. MCP runs through the CLI over stdio, or as HTTP(S) served by each service.[^steading][^principles]
-- **Platform-agnostic.** Steading needs to run on Linux and macOS, because collaborators use both. The services don't properly support macOS yet.[^almanac][^steading][^principles]
-- **Assistant-agnostic.** Any assistant can be plugged into the suite; [thicket](thicket.md) is one.[^thicket][^principles]
+- **Platform-agnostic.** Steading needs to run on Linux and macOS, because collaborators use both, and to fit however you deploy it: under systemd, on Kubernetes, or with docker-compose to try it out. A sensible design is what keeps it portable.[^almanac][^steading][^principles][^systemd] The services don't properly support macOS yet.[^almanac][^steading][^principles]
+- **Assistant-agnostic.** Any assistant can be plugged into the suite; [thicket](thicket.md)'s reference implementation is one.[^thicket][^principles]
 
 ## Agents and people
 
@@ -38,5 +38,6 @@ Not a principle so much as a way to reason about the system: your corpus of past
 [^steading]: [Projects interview: steading](../sources/202611150814-projects-in-ivys-words.md#steading-aisteading)
 [^almanac]: [Projects interview: almanac](../sources/202611150814-projects-in-ivys-words.md#steading-aialmanac)
 [^thicket]: [Projects interview: thicket](../sources/202611150814-projects-in-ivys-words.md#steading-aithicket)
+[^systemd]: [Systemd-native agentic infrastructure](../sources/202611290609-systemd-native-agentic-infrastructure.md)
 [^skift]: [Projects interview: skift](../sources/202611150814-projects-in-ivys-words.md#steading-aiskift)
 [^mill]: [Projects interview: mill](../sources/202611150814-projects-in-ivys-words.md#steading-aimill)

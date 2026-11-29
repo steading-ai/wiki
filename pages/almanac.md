@@ -17,8 +17,9 @@ almanac is deterministic and event-driven. It doesn't run agents itself: agent w
 Example workflows:[^almanac]
 
 - Fix Renovate pull requests whose status checks fail, so Renovate can merge them automatically.
-- Watch Alpaca's websocket ticker and act on activity.
+- A crash occurs on one of your servers or devices: almanac files a skift node, and [mill](mill.md) investigates and ships a fix.[^systemd]
 - Watch RSS feeds for security vulnerabilities, investigate the blast radius, and make preemptive fixes.
+- Watch Alpaca's websocket ticker and act on activity.
 - Any case where an agent belongs in the loop when something eventful happens.
 
 In the vulnerability example, almanac files a node to investigate, and an [assistant](thicket.md) checks your systems for impact and decides what to do: file more nodes, or flag your attention.[^thicket]
@@ -26,6 +27,16 @@ In the vulnerability example, almanac files a node to investigate, and an [assis
 ## Status
 
 almanac's first iteration, in Rust, is built and in use. It duplicates parts of the suite instead of integrating with them, and will be rewritten in Go, Steading's [tech stack](tech-stack.md), against the other components.[^steading][^almanac]
+
+## Noticing
+
+almanac's detection is semantic by default. It suppresses known noise instead of admitting only known failure signatures, classifies what's unfamiliar, and escalates what's interesting to an investigation agent through skift. Deterministic rules cut the cost of well-understood, recurring conditions; they don't set the limit of what almanac can notice, since an agent finds things in logs no rule anticipated.[^systemd]
+
+The rest of how detection works is undecided: what a classifier sees, how its accuracy and suppressions are evaluated, and how findings are replayed against changed rules.[^systemd]
+
+## Integrating with systems
+
+almanac is a composable framework for integrating with your systems however you run them; it doesn't prescribe an observability stack. A minimalist integration builds on systemd, following its journal, coredumps, and unit failures, with no OTel setup, which isn't needed below enterprise scale.[^systemd] How host findings reconcile with skift is undecided.[^systemd]
 
 ## Workflows
 
@@ -44,4 +55,5 @@ The intended architecture, fairly settled though no work has started on it, borr
 
 [^almanac]: [Projects interview: almanac](../sources/202611150814-projects-in-ivys-words.md#steading-aialmanac)
 [^steading]: [Projects interview: steading](../sources/202611150814-projects-in-ivys-words.md#steading-aisteading)
+[^systemd]: [Systemd-native agentic infrastructure](../sources/202611290609-systemd-native-agentic-infrastructure.md)
 [^thicket]: [Projects interview: thicket](../sources/202611150814-projects-in-ivys-words.md#steading-aithicket)

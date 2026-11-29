@@ -24,6 +24,11 @@ It has no view of the backlog. The assistant to talk things through with matters
 
 ## Direction
 
+Agents render visualizations through AG-UI while they discuss an issue with you or notify you of one. A storage-regression alert, for example, carries a chart of write volume around the deployment that caused it, built from the evidence at the time, so no dashboard has to be maintained in advance.[^systemd] The proposed shape is reusable primitives, such as time-series charts, log views, incident timelines, and configuration diffs: the agent supplies data and intent, and the UI owns rendering and executing authorized actions, so it never runs agent-generated JavaScript.[^systemd]
+
+You can embed an agent of your choice: select a [skift](skift.md) node, explain what's wrong with its plan, and the agent changes the graph to match. The graph is the durable state, not the conversation.[^systemd]
+
 One possible next phase is for every component to bundle its own web UI, in keeping with a [single static binary](principles.md#composable). That means decomposing the monolith into a reusable package of UI components and assets, so each component serves its own piece.[^steading]
 
 [^steading]: [Projects interview: steading](../sources/202611150814-projects-in-ivys-words.md#steading-aisteading)
+[^systemd]: [Systemd-native agentic infrastructure](../sources/202611290609-systemd-native-agentic-infrastructure.md)
