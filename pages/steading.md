@@ -12,6 +12,7 @@ This kind of automation should be a commodity anyone can get, without a sales ca
 
 ## Components
 
+- [horizon](horizon.md) holds what you're exploring and the direction you've chosen.[^horizon]
 - [skift](skift.md) tracks the work.
 - [mill](mill.md) works the stream of tasks in skift.
 - [almanac](almanac.md) watches the world and gets eventful things into skift.
@@ -29,6 +30,7 @@ flowchart LR
   subgraph steer [Steer]
     assistant[Assistant]
     webui[Web UI]
+    horizon
   end
   steer --> skift
   almanac --> skift
@@ -40,10 +42,10 @@ flowchart LR
   end
 
   classDef concept stroke-dasharray: 5 5
-  class croft,gateway concept
+  class croft,gateway,horizon concept
 ```
 
-croft and the gateway are dashed because they don't exist yet; mill does their work for now.[^croft][^mill]
+croft, the gateway, and horizon are dashed because they don't exist yet; mill does the work of croft and the gateway for now.[^croft][^mill][^horizon]
 
 ## More than a software factory
 
@@ -60,6 +62,7 @@ The components follow a cottagecore naming convention.[^thicket]
 - **mill:** works a stream of portioned tasks from skift.[^thicket][^almanac]
 - **almanac:** a farmer's almanac, with its forecasts and moon cycles.[^almanac]
 - **croft:** provisions the sandboxes and enforces the boundaries.[^thicket]
+- **horizon:** for the suite's cottagecore and landscape associations, chosen over Compass, Cairn, and Prospect.[^horizon]
 
 ## In the open
 
@@ -72,3 +75,4 @@ Steading is built in the open, in the [steading-ai](https://github.com/steading-
 [^governance]: [Projects interview: governance](../sources/202611150814-projects-in-ivys-words.md#governance)
 [^mill]: [Projects interview: mill](../sources/202611150814-projects-in-ivys-words.md#steading-aimill)
 [^croft]: [Projects interview: croft](../sources/202611150814-projects-in-ivys-words.md#steading-aicroft)
+[^horizon]: [horizon for exploration and direction](../sources/202611290530-horizon-direction-and-exploration.md)
