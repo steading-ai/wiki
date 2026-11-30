@@ -47,6 +47,10 @@ flowchart LR
 
 croft, the gateway, and horizon are dashed because they don't exist yet; mill does the work of croft and the gateway for now.[^croft][^mill][^horizon]
 
+## Engineering foundations
+
+Steading's products share most of their engineering: packaging, systemd integration, health checks, logging, configuration, migrations, linting, tests, CI, releases, and MCP and CLI generation.[^gk] [Groundskeeper](groundskeeper.md) is the proposed way to make those decisions once and keep every repository current with them, and [Workshop](workshop.md) the proposed home for the implementations they share. Together they aim to make a polyrepo of products cheap for one person or a small team to maintain.[^gk][^workshop]
+
 ## More than a software factory
 
 Steading's architecture is one you can diagram and point to when discussing software factories, but Steading doesn't have to be a software factory the way most people think of one.[^almanac][^thicket] The stack is meant to be malleable. For algorithmic trading, an almanac workflow could watch Alpaca's websocket and webhooks, EDGAR filings, and the news. Trading hypotheses go to an assistant, which files skift nodes to investigate, run backtests, and kick off research, then reports back with findings. The whole system works autonomously and you steer it whenever you choose, which leaves you free for the unique pieces: integrations, data sourcing, and the trading system itself.[^thicket]
@@ -75,4 +79,6 @@ Steading is built in the open, in the [steading-ai](https://github.com/steading-
 [^governance]: [Projects interview: governance](../sources/202611150814-projects-in-ivys-words.md#governance)
 [^mill]: [Projects interview: mill](../sources/202611150814-projects-in-ivys-words.md#steading-aimill)
 [^croft]: [Projects interview: croft](../sources/202611150814-projects-in-ivys-words.md#steading-aicroft)
+[^gk]: [Groundskeeper: evolving engineering foundations](../sources/202611300157-groundskeeper-engineering-foundations.md)
+[^workshop]: [Workshop and repository boundaries](../sources/202611300216-workshop-repository-boundaries.md)
 [^horizon]: [horizon for exploration and direction](../sources/202611290530-horizon-direction-and-exploration.md)

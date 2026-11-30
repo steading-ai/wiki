@@ -28,7 +28,8 @@ Agents render visualizations through AG-UI while they discuss an issue with you 
 
 You can embed an agent of your choice: select a [skift](skift.md) node, explain what's wrong with its plan, and the agent changes the graph to match. The graph is the durable state, not the conversation.[^systemd]
 
-One possible next phase is for every component to bundle its own web UI, in keeping with a [single static binary](principles.md#composable). That means decomposing the monolith into a reusable package of UI components and assets, so each component serves its own piece.[^steading]
+One possible next phase is for every component to bundle its own web UI, in keeping with a [single static binary](principles.md#composable). That means decomposing the monolith into a reusable package of UI components and assets, so each component serves its own piece.[^steading] A shared UI kit belongs in [Workshop](workshop.md) once common patterns emerge from the products.[^workshop]
 
 [^steading]: [Projects interview: steading](../sources/202611150814-projects-in-ivys-words.md#steading-aisteading)
+[^workshop]: [Workshop and repository boundaries](../sources/202611300216-workshop-repository-boundaries.md)
 [^systemd]: [Systemd-native agentic infrastructure](../sources/202611290609-systemd-native-agentic-infrastructure.md)

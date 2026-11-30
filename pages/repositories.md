@@ -6,6 +6,14 @@ summary: Which repository holds each project, and which are copies.
 
 Steading lives in the [steading-ai](https://github.com/steading-ai) GitHub organization. Concepts often start under a personal account and move to steading-ai to be shared; new work starts in the open in steading-ai.[^almanac][^mill] Where a project exists in both, the steading-ai repository is canonical.[^mill][^thicket][^almanac]
 
+## Boundaries
+
+A repository holds a product or a major category of work, not an individual technical capability. Products benefit from being developed, deployed, replaced, or discarded independently; the capabilities that support their development benefit from living together and evolving together.[^boundaries]
+
+> Polyrepo at product boundaries. Monorepo for cohesive families of shared capabilities. Modularity within both.[^boundaries]
+
+Repositories, modules, releases, deployments, and products are related but independent boundaries: not every product is its own service, and not every deployable process needs a repository. A boundary is chosen to keep meaningful autonomy with the least incidental coordination, and judged on what it costs to develop and maintain.[^boundaries] Shared capabilities belong in [Workshop](workshop.md), and the machinery that keeps every repository's foundations current is [Groundskeeper](groundskeeper.md); neither repository exists yet.[^boundaries]
+
 ## steading-ai
 
 | Repository | What it holds | Status |
@@ -35,6 +43,7 @@ These repositories under the `ivy` account bear on Steading.
 | `almanac` | A copy of `steading-ai/almanac`[^almanac] | |
 | `kb` | [kb](kb.md)[^kb] | |
 
+[^boundaries]: [Workshop and repository boundaries](../sources/202611300216-workshop-repository-boundaries.md)
 [^almanac]: [Projects interview: almanac](../sources/202611150814-projects-in-ivys-words.md#steading-aialmanac)
 [^mill]: [Projects interview: mill](../sources/202611150814-projects-in-ivys-words.md#steading-aimill)
 [^thicket]: [Projects interview: thicket](../sources/202611150814-projects-in-ivys-words.md#steading-aithicket)
