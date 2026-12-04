@@ -1,6 +1,6 @@
 ---
 type: project
-status: concept
+status: active
 summary: Holds what you're exploring, what you want to achieve or maintain, and where you've chosen to invest.
 ---
 # horizon
@@ -9,7 +9,9 @@ horizon is Steading's component for exploration, strategic direction, and ambiti
 
 ## Status
 
-horizon is designed and not built. Its design covers the domain, a Connect-RPC API, a CLI, MCP tools, a web UI, and acceptance scenarios.[^horizon]
+horizon is built, and its concept is on trial. Its first version implements the whole design: the service, a web UI built into it, a CLI, and MCP tools, all over one Connect-RPC contract, with every requirement and acceptance scenario backed by evidence in its repository.[^built] Its releases are attested and signed, for Linux and macOS, with rpms through [pkgs.stead.ing](packages.md).[^built]
+
+Whether Steading keeps horizon depends on lived use: whether you can recover direction, make and revise commitments, return to dormant work, and keep worthwhile exploration with less total effort, counting correction and upkeep as costs. More records, links, or completed tasks don't count as success. The trial judges maintenance outcomes, outcome scale labels, planning scope, and allocation semantics.[^built] Until it decides, the repository carries the [`experimental` topic](repositories.md#topics).[^topics]
 
 ## Direction and exploration
 
@@ -34,6 +36,8 @@ horizon follows the [component principles](principles.md) and [tech stack](tech-
 
 Intelligence comes from an agent you bring, or later through [thicket](thicket.md). horizon has no built-in model, and nothing in it needs inference merely to show your objectives or commitments.[^horizon]
 
+Every principal mapped to an instance can read and write all of it; nothing limits what an agent may do.[^built]
+
 Handing a conversation transcript to an agent that updates horizon through its tools is an acceptance scenario, not a built-in ingestion feature. horizon supplies search, traversal, reading, creation, revision, provenance, and history, with exact-retry safety and concurrent-mutation semantics; interpreting the conversation and spotting duplicates is the agent's job. A conversation can correctly produce no changes.[^horizon]
 
 ## Work and other systems
@@ -43,3 +47,5 @@ Handing a conversation transcript to an agent that updates horizon through its t
 Automatic synchronization with skift is outside the first version. A commitment recorded in horizon provides context about an investment; it doesn't grant permission to act in skift or any other service.[^horizon]
 
 [^horizon]: [horizon for exploration and direction](../sources/202611290530-horizon-direction-and-exploration.md)
+[^built]: [horizon built, released, and on trial](../sources/202612040230-horizon-built-and-on-trial.md)
+[^topics]: [GitHub topics for steading-ai's repositories](../sources/202612040230-github-topics.md)

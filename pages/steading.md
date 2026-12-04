@@ -42,10 +42,10 @@ flowchart LR
   end
 
   classDef concept stroke-dasharray: 5 5
-  class croft,gateway,horizon concept
+  class croft,gateway concept
 ```
 
-croft, the gateway, and horizon are dashed because they don't exist yet; mill does the work of croft and the gateway for now.[^croft][^mill][^horizon]
+croft and the gateway are dashed because they don't exist yet; mill does their work for now.[^croft][^mill]
 
 ## Engineering foundations
 

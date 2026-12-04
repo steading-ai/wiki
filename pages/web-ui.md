@@ -1,7 +1,7 @@
 ---
 type: project
 status: dormant
-repository: steading-ai/steading
+repository: steading-ai/console
 summary: Shows the system to people, through the same APIs every client uses.
 ---
 # The web UI
@@ -12,7 +12,7 @@ The web UI is a client, not a server or a proxy. It obeys CORS, and the browser 
 
 ## Status
 
-The web UI is a monolith in the private [steading-ai/steading](https://github.com/steading-ai/steading) repository, built as one app on purpose to prove the concept of a single UI tying the suite together. It didn't reach its full vision.[^steading] Parts of its functionality were beautiful, but it has no life and no taste, and it doesn't feel like something you'd want to use. It needs a rebrand that keeps its most successful parts.[^steading]
+The web UI is a monolith in the public [steading-ai/console](https://github.com/steading-ai/console) repository,[^topics] built as one app on purpose to prove the concept of a single UI tying the suite together. It didn't reach its full vision.[^steading] Parts of its functionality were beautiful, but it has no life and no taste, and it doesn't feel like something you'd want to use. It needs a rebrand that keeps its most successful parts.[^steading] Its last feature work merged on 29 September 2026.[^topics]
 
 ## What it shows
 
@@ -33,3 +33,4 @@ One possible next phase is for every component to bundle its own web UI, in keep
 [^steading]: [Projects interview: steading](../sources/202611150814-projects-in-ivys-words.md#steading-aisteading)
 [^workshop]: [Workshop and repository boundaries](../sources/202611300216-workshop-repository-boundaries.md)
 [^systemd]: [Systemd-native agentic infrastructure](../sources/202611290609-systemd-native-agentic-infrastructure.md)
+[^topics]: [GitHub topics for steading-ai's repositories](../sources/202612040230-github-topics.md)

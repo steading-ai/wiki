@@ -22,15 +22,27 @@ Repositories, modules, releases, deployments, and products are related but indep
 | `mill` | [mill](mill.md)[^mill] | |
 | `almanac` | [almanac](almanac.md)[^almanac] | |
 | `thicket` | [thicket](thicket.md)[^thicket] | A reference implementation[^thicket] |
+| `horizon` | [horizon](horizon.md)[^built] | Its concept is on trial[^built] |
 | `croft` | [croft](croft.md)[^croft] | A concept; its pieces live in mill[^croft] |
-| `steading` | The monolithic [web UI](web-ui.md)[^steading] | Private. Poorly named, since it implies the whole system. Renaming and archiving it is undecided.[^steading] |
+| `console` | The monolithic [web UI](web-ui.md)[^steading] | `steading-ai/steading` redirects to it.[^topics] Archiving it is undecided.[^steading] |
 | `cli` | A one-off for running services built on Linux in a macOS VM[^steading] | Poorly named; to be archived[^steading] |
 | `llmrouter` | A sketch of [the gateway](gateway.md)'s routing[^mill] | |
 | `mill-evals` | Scratch research on models[^mill] | |
 | `scratch-forge` | A test repository for mill's end-to-end tests[^forge] | |
 | `agent-plugins` | Nothing; the idea behind it is lost[^plugins] | Empty |
+| `pkgs.stead.ing` | [Steading's package repository](packages.md)[^key] | |
+| `infra` | Terraform for the `stead.ing` DNS zone and the package repository's bucket[^key] | Private[^key] |
 | `stead.ing` | The source of the [stead.ing](https://stead.ing/) website[^steading] | |
 | `wiki` | [This wiki](wiki.md) | |
+
+## Topics
+
+A repository's GitHub topics help you find it, and two of them say how far to rely on it:[^topics]
+
+- **`experimental`:** Steading hasn't decided to keep it, however finished its code is.
+- **`dormant`:** it is built, and nobody is working on it.
+
+A repository with neither is in active use. Topics don't name programming languages, since GitHub shows a repository's languages and searches them with `language:`.[^topics]
 
 ## Personal accounts
 
@@ -53,3 +65,6 @@ These repositories under the `ivy` account bear on Steading.
 [^forge]: [Projects interview: scratch-forge](../sources/202611150814-projects-in-ivys-words.md#steading-aiscratch-forge)
 [^plugins]: [Projects interview: agent-plugins](../sources/202611150814-projects-in-ivys-words.md#steading-aiagent-plugins)
 [^kb]: [Projects interview: kb](../sources/202611150814-projects-in-ivys-words.md#ivykb)
+[^topics]: [GitHub topics for steading-ai's repositories](../sources/202612040230-github-topics.md)
+[^built]: [horizon built, released, and on trial](../sources/202612040230-horizon-built-and-on-trial.md)
+[^key]: [The package signing key and pkgs.stead.ing's hosting](../sources/202611260350-package-signing-key.md)
