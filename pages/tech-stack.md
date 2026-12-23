@@ -77,6 +77,8 @@ Agents work in parallel git worktrees on one machine and run test suites at the 
 
 Nothing a test uses sits at a shared, well-known name. Test runs may share the podman daemon, but not names within it, such as compose projects and image tags.[^parallel]
 
+For what components have run into, see [testcontainers](testcontainers.md) and [Podman](podman.md).[^containers]
+
 ## golangci-lint
 
 golangci-lint supports custom rules, such as depguard, which put light guardrails on agents.[^stack] They enforce boundaries agents frequently cross: touching the database directly, crossing layers, or dropping to Go's `testing` package.[^thicket] depguard holds [the store's boundary](#packages).[^postgres]
@@ -100,3 +102,4 @@ Markdown is linted too: one paragraph per line, never hard-wrapped.[^postgres]
 [^packages]: [Packages, channels, and unattended upgrades](../sources/202611260229-packages-and-unattended-upgrades.md)
 [^sqlc]: [SQL that sqlc can't represent](../sources/202611290805-sql-sqlc-cant-represent.md)
 [^thicket]: [Projects interview: thicket](../sources/202611150814-projects-in-ivys-words.md#steading-aithicket)
+[^containers]: [Containers across components](../sources/202612231458-containers-across-components.md)
