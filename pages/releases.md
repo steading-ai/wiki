@@ -29,6 +29,17 @@ Before 1.0, a minor release may change the public API without a deprecation peri
 
 After 1.0, deprecations follow mise's model: a `deprecated_at!` marker warns, then fails the tests once the removal version arrives, and a `remove_by!` marker fails the build.[^releases]
 
+## Cutting a release
+
+A pushed `v<semver>` tag is what makes a release. The tag starts the component's release workflow, which builds and attests the files, puts them on a draft, and then publishes it, because a published release is immutable. Each repository's `docs/releasing.md` has the steps.
+
+A person chooses the version. In skift, mill, and horizon there are two ways to push the tag:[^release-please]
+
+- **Merge the release pull request.** [release-please](https://github.com/googleapis/release-please) keeps one open that proposes the next version from the commit messages since the last release, and merging it tags the merged commit. It needs a GitHub App that an organization owner sets up.
+- **Tag by hand.** This needs no setup.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). Where changes land by squash merge, the pull request's title is the commit message.[^release-please]
+
 ## Channels
 
 A release ships to two channels, `edge` and `stable`, in [Steading's package repository](packages.md) and as image tags alongside `X.Y.Z`.[^packages]
@@ -70,5 +81,6 @@ So if you upgrade at least weekly, you can always downgrade to what you ran befo
 
 `buf breaking` runs as an [hk](tech-stack.md#hk) step against the latest release tag, so a change that breaks the Connect-RPC API shows up before it's released.[^releases]
 
+[^release-please]: [Releasing through a release pull request](../sources/202612231504-release-please.md)
 [^releases]: [Releases, migrations, and background work](../sources/202611251316-releases-and-migrations.md)
 [^packages]: [Packages, channels, and unattended upgrades](../sources/202611260229-packages-and-unattended-upgrades.md)
